@@ -1,0 +1,76 @@
+▶ HU-01 Registro
+  ✔ CA-01.1 a CA-01.5 validaciones por campo (22.516ms)
+  ✔ CA-01.6 y CA-01.7 registro exitoso y correo duplicado (186.6683ms)
+✔ HU-01 Registro (774.6392ms)
+▶ HU-02 Ingreso con correo
+  ✔ CA-02.3 y CA-02.4 credenciales correctas e incorrectas (593.8436ms)
+  ✔ CA-02.5 bloqueo de 15 minutos tras 5 intentos fallidos (1034.3744ms)
+✔ HU-02 Ingreso con correo (1629.2896ms)
+▶ HU-03 Google (simulado) y HU-04 Biometría (simulada)
+  ✔ CA-03.1 y CA-03.2 crea la cuenta una sola vez (30.7182ms)
+  ✔ CA-04.1 y CA-04.2 ingreso con la llave del dispositivo (176.2312ms)
+✔ HU-03 Google (simulado) y HU-04 Biometría (simulada) (207.5165ms)
+[CanchApp] Enlace de recuperación para t-reset1-mxccy9wb@canchapp.test (vence 2026-12-06T22:02:58.660Z): http://localhost:5173/?resetToken=<token-omitido>
+▶ HU-05 Recuperación de contraseña
+  ✔ CA-05.3 misma respuesta exista o no el correo (203.2608ms)
+[CanchApp] Enlace de recuperación para t-reset2-mxccy9wb@canchapp.test (vence 2026-12-06T22:02:58.825Z): http://localhost:5173/?resetToken=<token-omitido>
+  ✔ CA-05.4 y CA-05.6 restablece la contraseña con el enlace (475.7502ms)
+[CanchApp] Enlace de recuperación para t-reset3-mxccy9wb@canchapp.test (vence 2026-12-06T22:02:59.314Z): http://localhost:5173/?resetToken=<token-omitido>
+  ✔ CA-05.5 el enlace vence a los 30 minutos (176.9924ms)
+✔ HU-05 Recuperación de contraseña (856.8754ms)
+▶ HU-07 a HU-09 Explorar
+  ✔ CA-07.3 filtra sedes por disciplina (14.192ms)
+  ✔ CA-08.1 a CA-08.3 búsqueda por barrio y límites (22.1426ms)
+  ✔ CA-09.1 ordena por distancia en km (5.8219ms)
+✔ HU-07 a HU-09 Explorar (42.5803ms)
+▶ HU-15 Registrar canchas (administrador)
+  ✔ CA-15.4 el deportista no accede (136.6499ms)
+  ✔ CA-15.1 a CA-15.3 y CA-15.5 (112.599ms)
+✔ HU-15 Registrar canchas (administrador) (249.6149ms)
+▶ HU-10 y HU-11 Reservas
+  ✔ CA-10.1 y CA-10.2 disponibilidad y fechas pasadas (25.6828ms)
+  ✔ reservar exige sesión (4.204ms)
+  ✔ CA-10.3, CA-10.5 y CA-11.4 reserva, conflicto, cancelación y liberación (466.8872ms)
+  ✔ CA-10.3 dos reservas simultáneas: solo una se confirma (433.2552ms)
+  ✔ CA-11.3 no se cancela con menos de 2 horas (183.1985ms)
+  ✔ el administrador registra el pago: Pendiente de pago -> Confirmada (202.6053ms)
+✔ HU-10 y HU-11 Reservas (1316.7528ms)
+▶ HU-12 Notificaciones
+  ✔ CA-12.2 y CA-12.3 se generan al reservar y se ordenan por fecha (186.2874ms)
+✔ HU-12 Notificaciones (186.7986ms)
+▶ HU-13 Partidos abiertos
+  ✔ CA-13.1, CA-13.3 y CA-13.4 (224.5395ms)
+✔ HU-13 Partidos abiertos (224.8619ms)
+▶ HU-14 y HU-16 Torneos
+  ✔ CA-16.1 y CA-16.2 validaciones al crear (15.569ms)
+  ✔ CA-16.3, CA-14.2 a CA-14.4 publicar, inscribirse y agotar cupos (582.9756ms)
+✔ HU-14 y HU-16 Torneos (599.1983ms)
+▶ Validator (reglas comunes de formularios)
+  ✔ CA-01.1 campos obligatorios (3.6316ms)
+  ✔ CA-01.2 nombre solo letras y espacios entre 3 y 60 (0.6051ms)
+  ✔ CA-01.3 formato de correo (0.5472ms)
+  ✔ CA-01.4 contraseña alfanumérica de 8 a 16 con letra y número (0.762ms)
+  ✔ CA-01.5 confirmación de contraseña (0.4056ms)
+  ✔ throwIfInvalid lanza ValidationError con los campos (1.4824ms)
+✔ Validator (reglas comunes de formularios) (10.2544ms)
+▶ Modelos (POO)
+  ✔ BaseModel es abstracta (2.987ms)
+  ✔ User encapsula el hash de la contraseña (1.0905ms)
+  ✔ User detecta bloqueo temporal (CA-02.5) (0.7601ms)
+  ✔ Club calcula distancia en km (HU-09) (1.2368ms)
+  ✔ Court genera franjas de una hora dentro del horario (0.815ms)
+  ✔ Reservation solo se cancela hasta 2 horas antes (CA-11.3) (0.6268ms)
+  ✔ OpenMatch y Tournament calculan cupos (CA-13.4, CA-14.4) (2.442ms)
+  ✔ Notification asigna nivel semántico por tipo (CA-12.1) (0.5332ms)
+✔ Modelos (POO) (11.8442ms)
+▶ Jerarquía de errores (herencia y polimorfismo)
+  ✔ cada subclase define su código HTTP y su JSON (0.8227ms)
+✔ Jerarquía de errores (herencia y polimorfismo) (0.9992ms)
+ℹ tests 39
+ℹ suites 13
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8271.8247

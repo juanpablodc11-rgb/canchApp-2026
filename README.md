@@ -1,36 +1,75 @@
 # CanchApp
 
-Aplicación web para explorar escenarios deportivos, gestionar reservas, partidos abiertos y torneos.
+Aplicación web móvil para reservar canchas deportivas en Bogotá, unirse a partidos abiertos e inscribirse en torneos. Implementa las 16 historias de usuario (épicas E1 a E6) del prototipo de la Actividad 4.
 
 ## Stack
-- React + Vite
-- Node.js + Express
-- PostgreSQL
-- JavaScript (ES Modules)
+- React 18 + Vite (frontend)
+- Node.js + Express, JavaScript con ES Modules y programación orientada a objetos (backend)
+- PostgreSQL (base de datos)
+- Pruebas con `node:test`
 
 ## Requisitos
-- Node.js 20+
-- PostgreSQL 15+
-- npm
-- Visual Studio Code
+- Node.js 20 o superior (probado con 24.16)
+- PostgreSQL 15 o superior (probado con 18.7)
+- npm y Visual Studio Code
 
 ## Estructura
-- `frontend/`: interfaz React.
-- `backend/`: API REST Express y lógica de negocio orientada a objetos.
-- `database/`: creación y datos iniciales de PostgreSQL.
+- `frontend/`: interfaz React (`pages/`, `components/`, `context/`, `services/`, `utils/`).
+- `backend/`: API REST por capas (`routes/` → `controllers/` → `services/` → `models/`), errores en `errors/`, pruebas en `tests/`.
+- `database/`: `schema.sql` (estructura) y `seed.sql` (datos demostrativos).
+- `docs/`: documento final en PDF, su fuente en Markdown, el generador y las evidencias.
 
-## Configuración
-1. Crear una base de datos PostgreSQL llamada `canchapp`.
-2. Ejecutar `database/schema.sql` y luego `database/seed.sql`.
-3. Copiar `backend/.env.example` como `backend/.env` y configurar las credenciales locales.
-4. En una terminal: `cd backend && npm install && npm run dev`.
-5. En otra terminal: `cd frontend && npm install && npm run dev`.
+## Instalación y ejecución (PowerShell, desde la raíz del proyecto)
 
-Frontend: http://localhost:5173  
-API: http://localhost:3000/api  
-Health check: http://localhost:3000/api/health
+1. Instalar las dependencias:
+   ```powershell
+   cd backend; npm install; cd ..\frontend; npm install; cd ..
+   ```
+2. Crear el archivo de entorno y escribir en él la conexión a su PostgreSQL local (`DATABASE_URL`) y un `JWT_SECRET` propio:
+   ```powershell
+   Copy-Item backend\.env.example backend\.env
+   ```
+3. Crear la base `canchapp`, sus tablas y los datos de prueba (se puede repetir sin duplicar datos):
+   ```powershell
+   cd backend; npm run db:setup
+   ```
+4. Iniciar la API (terminal 1) y la interfaz (terminal 2):
+   ```powershell
+   cd backend; npm run dev
+   ```
+   ```powershell
+   cd frontend; npm run dev
+   ```
+
+- Frontend: http://localhost:5173
+- API: http://localhost:3000/api
+- Health check: http://localhost:3000/api/health
+
+## Usuarios de prueba (solo desarrollo local)
+
+| Correo | Contraseña | Rol |
+|---|---|---|
+| admin@canchapp.test | Admin2026 | Administrador de club |
+| deportista@canchapp.test | Jugador2026 | Deportista |
+| capitan@canchapp.test | Capitan2026 | Deportista |
+
+## Pruebas
+
+```powershell
+cd backend; npm test
+```
+
+Se ejecutan 39 pruebas unitarias y de integración. Las de integración usan la base local, crean sus propios datos y los eliminan al terminar.
+
+## Documentación
+
+- `docs/Documento_Final_CanchApp.pdf`: documento final y manual técnico.
+- Para regenerarlo después de editar `docs/Documento_Final_CanchApp.md`: `python docs\generar_pdf.py` (requiere `pip install reportlab pillow`).
+
+## Notas
+- El ingreso con Google y la biometría son **simulados**, como en el prototipo. `ENABLE_SIMULATED_AUTH=false` desactiva Google simulado. En producción deben usarse Google Identity Services y WebAuthn.
+- Sin servidor de correo, el enlace de recuperación de contraseña se muestra en pantalla y en la consola del backend (solo fuera de producción).
+- Las fotografías de las disciplinas se cargan desde `frontend/public/disciplinas/<nombre>.jpg` (por ejemplo `futbol.jpg`, `padel.jpg`). Si no existen, se muestra un fondo de color.
 
 ## Seguridad
-No subir archivos `.env`, contraseñas, tokens ni credenciales al repositorio.
-
-La autenticación, OAuth de Google, biometría y recuperación real de contraseña requieren configuración adicional antes de producción.
+No suba archivos `.env`, contraseñas reales, tokens ni credenciales al repositorio. `.gitignore` ya excluye `.env`.
