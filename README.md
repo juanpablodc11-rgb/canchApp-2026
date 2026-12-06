@@ -32,4 +32,5 @@ Health check: http://localhost:3000/api/health
 
 ## Seguridad
 No subir archivos `.env`, contraseñas, tokens ni credenciales al repositorio.
+
 La autenticación, OAuth de Google, biometría y recuperación real de contraseña requieren configuración adicional antes de producción.
