@@ -3,6 +3,7 @@ import { BaseService } from './BaseService.js';
 import { TokenService } from './TokenService.js';
 import { User } from '../models/User.js';
 import { Validator } from '../utils/Validator.js';
+import { primaryClientUrl } from '../config/clientOrigins.js';
 import {
   ConflictError, ForbiddenError, LockedError, NotFoundError, UnauthorizedError, ValidationError
 } from '../errors/AppError.js';
@@ -180,7 +181,7 @@ export class AuthService extends BaseService {
       [user.id, TokenService.hash(token), expiresAt]
     );
 
-    const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/?resetToken=${token}`;
+    const resetUrl = `${primaryClientUrl()}/?resetToken=${token}`;
     // No hay servidor de correo configurado: en desarrollo el enlace se muestra en consola.
     if (process.env.NODE_ENV !== 'production') {
       console.log(`[CanchApp] Enlace de recuperación para ${user.email} (vence ${expiresAt.toISOString()}): ${resetUrl}`);

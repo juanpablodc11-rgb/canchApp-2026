@@ -45,6 +45,14 @@ Aplicación web móvil para reservar canchas deportivas en Bogotá, unirse a par
 - API: http://localhost:3000/api
 - Health check: http://localhost:3000/api/health
 
+### Ver la app desde el celular (mismo Wi-Fi)
+Inicie la API como siempre y la interfaz con `npm run dev:red` (en `frontend`). Luego abra en el celular `http://<IP-del-PC>:5173`; la IP aparece con `ipconfig` ("Dirección IPv4"). Si Windows pregunta por el firewall, permita Node.js en redes privadas.
+
+### Publicación en la web (Neon + Render)
+- Base de datos en Neon: ejecute `npm run db:setup` con `DATABASE_URL` de Neon y `DB_SSL=true`.
+- API en Render (Web Service): carpeta `backend`, build `npm install`, start `npm start`, variables `DATABASE_URL`, `DB_SSL=true`, `JWT_SECRET`, `CLIENT_URL` (dirección del frontend) y `ENABLE_SIMULATED_AUTH`.
+- Interfaz en Render (Static Site): carpeta `frontend`, build `npm install && npm run build`, publicar `dist`, variable `VITE_API_URL=https://<api>.onrender.com/api`.
+
 ## Usuarios de prueba (solo desarrollo local)
 
 | Correo | Contraseña | Rol |

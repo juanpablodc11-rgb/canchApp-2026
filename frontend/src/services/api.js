@@ -97,4 +97,7 @@ export class ApiClient {
   registerPayment(id) { return this.request('PATCH', `/admin/reservations/${id}/payment`); }
 }
 
-export const api = new ApiClient(import.meta.env.VITE_API_URL || 'http://localhost:3000/api');
+// Sin VITE_API_URL se usa la API del mismo equipo que sirve la página (localhost o la IP
+// de la red local), en el puerto 3000. En la web, VITE_API_URL apunta a la API publicada.
+const defaultApiUrl = `${window.location.protocol}//${window.location.hostname}:3000/api`;
+export const api = new ApiClient(import.meta.env.VITE_API_URL || defaultApiUrl);

@@ -10,10 +10,11 @@ import matchRoutes from './routes/matchRoutes.js';
 import tournamentRoutes from './routes/tournamentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import { AppError } from './errors/AppError.js';
+import { isAllowedOrigin } from './config/clientOrigins.js';
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: isAllowedOrigin }));
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', application: 'CanchApp API' }));
